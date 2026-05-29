@@ -1,0 +1,37 @@
+{
+  "cflags": [
+    "-Ithird_party/libp11",
+    "-Iwrapper",
+    "-Wno-deprecated-declarations"
+  ],
+  "extra_sources": [
+    "wrapper/crypto_wrapper.c",
+    "third_party/libp11/libpkcs11.c",
+    "third_party/libp11/p11_load.c",
+    "third_party/libp11/p11_slot.c",
+    "third_party/libp11/p11_key.c",
+    "third_party/libp11/p11_cert.c",
+    "third_party/libp11/p11_attr.c",
+    "third_party/libp11/p11_atfork.c",
+    "third_party/libp11/p11_front.c",
+    "third_party/libp11/p11_err.c",
+    "third_party/libp11/p11_ckr.c",
+    "third_party/libp11/p11_rsa.c",
+    "third_party/libp11/p11_ec.c",
+    "third_party/libp11/p11_misc.c",
+    "third_party/libp11/p11_pkey.c"
+  ],
+  "link_libs": ["dl", "pthread"],
+  "ldflags": ["-l:libcrypto.so.3"],
+  "runtime_env": {
+    "SOFTHSM2_CONF": "${HOME}/.config/softhsm2/softhsm2.conf",
+    "PKCS11_MODULE": "/usr/lib/softhsm/libsofthsm2.so",
+    "PKCS11_PIN": "1234",
+    "ASAN_OPTIONS": "detect_leaks=0"
+  },
+  "runtime_mounts": [
+    "/usr/lib/softhsm:/usr/lib/softhsm:ro",
+    "/usr/lib/x86_64-linux-gnu/softhsm:/usr/lib/x86_64-linux-gnu/softhsm:ro",
+    "${HOME}/.config/softhsm2:${HOME}/.config/softhsm2:rw"
+  ]
+}

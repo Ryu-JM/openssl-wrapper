@@ -1,0 +1,19 @@
+# cdk-analyzer artifacts
+.codeql-db/
+.codeql-db.hash
+.codeql-home/
+.codeql-results.sarif
+.cdk-out/
+codeql-pack.lock.yml
+
+# Build outputs
+*.o
+*.gcda
+*.gcno
+*.gcov
+*.so
+
+# Editor
+*.swp
+.vscode/
+.idea/
